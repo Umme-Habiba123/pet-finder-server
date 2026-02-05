@@ -21,7 +21,7 @@ const client = new MongoClient(uri, {
 async function run() {
 
     const db= client.db("petFinderdb")
-    const petsCollection = db.collection('addPet')
+    const petsCollection = db.collection('addPet' )
 
 
 
