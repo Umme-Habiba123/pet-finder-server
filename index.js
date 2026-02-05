@@ -2,15 +2,14 @@ const express = require('express')
 const cors = require('cors')
 const app = express()
 const port = process.env.PORT || 5000
+const { MongoClient, ServerApiVersion } = require('mongodb');
 
 
 app.use(cors())
 app.use(express.json())
 
 
-const { MongoClient, ServerApiVersion } = require('mongodb');
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASS}@cluster0.jbcozto.mongodb.net/?appName=Cluster0`;
-
 const client = new MongoClient(uri, {
   serverApi: {
     version: ServerApiVersion.v1,
@@ -20,6 +19,19 @@ const client = new MongoClient(uri, {
 });
 
 async function run() {
+
+    const db= client.db("petFinderdb")
+    const petsCollection = db.collection('addPet')
+
+
+
+
+
+
+
+
+
+
   try { 
     await client.connect();
     await client.db("admin").command({ ping: 1 });
